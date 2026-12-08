@@ -355,6 +355,51 @@
     width: min(480px, 72vw);
     height: auto;
   }
+
+  /* ── ROOM LINKS — four quiet rooms at centre top ── */
+  .room-links-wrap {
+    position: fixed; top: 20%; left: 50%;
+    transform: translateX(-50%);
+    text-align: center; z-index: 35;
+    opacity: 0; transition: opacity 2s var(--dissolve);
+    pointer-events: all;
+    display: flex; flex-wrap: wrap;
+    gap: 1.6rem 2.2rem; justify-content: center;
+    width: 92%; max-width: 760px;
+  }
+  .room-links-wrap.visible { opacity: 1; }
+  .room-link-col {
+    display: flex; flex-direction: column;
+    gap: 0.35rem; align-items: center;
+  }
+  .room-link-col a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(0.68rem, 1.1vw, 0.78rem);
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--amber); text-decoration: none;
+    opacity: 0.7; transition: opacity 0.4s ease;
+    border-bottom: 1px solid rgba(200,149,108,0.3);
+    padding-bottom: 2px;
+    white-space: nowrap;
+  }
+  .room-link-col a:hover { opacity: 1; }
+  .room-link-sub {
+    font-family: ui-monospace, Menlo, Monaco, monospace;
+    font-size: 0.62rem; letter-spacing: 0.08em;
+    color: var(--amber-pale); opacity: 0.6;
+    white-space: nowrap;
+  }
+  @media (max-width: 680px) {
+    .room-links-wrap {
+      top: 15%;
+      gap: 1.3rem 1.8rem;
+      max-width: 420px;
+    }
+    .room-link-col { flex: 1 1 40%; }
+  }
+  @media (max-height: 620px) {
+    .room-links-wrap { top: 12%; }
+  }
 </style>
 </head>
 <body>
@@ -598,53 +643,31 @@ function addExpressionLink(text, url){
   return wrap;
 }
 
-// ── THREE ROOM LINKS — unhurried, horizontal triad at centre top ──
-function addThreeRoomLinks(){
+// ── FOUR ROOM LINKS — unhurried, responsive quartet at centre top ──
+function addFourRoomLinks(){
   const wrap = document.createElement('div');
-  wrap.style.cssText = `
-    position: fixed; top: 20%; left: 50%;
-    transform: translateX(-50%);
-    text-align: center; z-index: 35;
-    opacity: 0; transition: opacity 2s ease;
-    pointer-events: all;
-    display: flex; gap: 2.4rem; justify-content: center;
-    width: 90%; max-width: 580px;
-  `;
+  wrap.className = 'room-links-wrap';
 
   const rooms = [
     { name: 'Ekanta Yatra ↗', url: './ekanta-yatra/index.html', sub: 'The Inner Mirror' },
-    { name: 'Karma Yatra ↗', url: './karma-yatra/index.html', sub: 'The Workbench' },
-    { name: 'Loka Yatra ↗', url: './loka-yatra/index.html', sub: 'The Relational Hearth' }
+    { name: 'Artha Yatra ↗',  url: './artha-yatra/index.html',  sub: 'The Treasury' },
+    { name: 'Karma Yatra ↗',  url: './karma-yatra/index.html',  sub: 'The Workbench' },
+    { name: 'Loka Yatra ↗',   url: './loka-yatra/index.html',   sub: 'The Relational Hearth' }
   ];
 
   rooms.forEach(r => {
     const col = document.createElement('div');
-    col.style.cssText = `display: flex; flex-direction: column; gap: 0.35rem; align-items: center;`;
+    col.className = 'room-link-col';
 
     const a = document.createElement('a');
     a.href = r.url;
     a.target = '_blank';
     a.rel = 'noopener';
     a.textContent = r.name;
-    a.style.cssText = `
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(0.68rem, 1.1vw, 0.78rem);
-      letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--amber); text-decoration: none;
-      opacity: 0.7; transition: opacity 0.4s ease;
-      border-bottom: 1px solid rgba(200,149,108,0.3);
-      padding-bottom: 2px;
-    `;
-    a.onmouseenter = () => a.style.opacity = '1';
-    a.onmouseleave = () => a.style.opacity = '0.7';
 
     const span = document.createElement('span');
+    span.className = 'room-link-sub';
     span.textContent = r.sub;
-    span.style.cssText = `
-      font-family: ui-monospace, Menlo, Monaco, monospace;
-      font-size: 0.62rem; letter-spacing: 0.08em;
-      color: var(--amber-pale); opacity: 0.6;
-    `;
 
     col.appendChild(a);
     col.appendChild(span);
@@ -652,8 +675,8 @@ function addThreeRoomLinks(){
   });
 
   document.body.appendChild(wrap);
-  requestAnimationFrame(() => { 
-    requestAnimationFrame(() => { wrap.style.opacity = '1'; }); 
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => { wrap.classList.add('visible'); });
   });
   return wrap;
 }
@@ -944,18 +967,19 @@ async function runExpression(which){
   await wait(600);
 
   if(which === 'app'){
-    await speakLine('Three rooms for one person.', 3400);
+    await speakLine('Four rooms for one person.', 3400);
     await speakLine('Not tools that analyse you.', 3200);
     await speakLine('<em>Fields that hold what you bring.</em>', 4200);
     await speakLine('One where thought turns inward,<br>deconstructing mental friction back to stillness.', 4800);
-    await speakLine('One where practical work and lived means<br>find honest balance at the workbench.', 4800);
+    await speakLine('One where commitments across seasons<br>are weighed calmly without turning life into a ledger.', 4800);
+    await speakLine('One where finite waking energy is paced<br>across your five capacities through weekly trade-offs.', 4800);
     await speakLine('One where boundaries are spoken across the table,<br>protecting the connection without exhaustion.', 5000);
     await speakLine('None of them ask you to translate yourself<br>before the work can begin.', 4600);
     
     clearDrift();
     
-    // Presents the three quiet rooms together as a single threshold
-    expressionLink = addThreeRoomLinks();
+    // Presents the four quiet rooms together as a single threshold
+    expressionLink = addFourRoomLinks();
   }
 
   else if(which === 'films'){
